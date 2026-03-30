@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AyosNegosyoPH — April 2026 60 Posts (2/Day) Editor Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --anph-nav-start: #0f766e;
+      --anph-nav-end: #0e7490;
+      --anph-hero-end: #155e75;
+      --anph-surface: #f0fdfa;
+      --anph-card-border: rgba(15, 118, 110, 0.12);
+    }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      scroll-padding-top: 72px;
+      background: linear-gradient(180deg, var(--bs-gray-100) 0%, var(--anph-surface) 380px, var(--bs-gray-100) 100%);
+    }
+    h1, h2, h3, .display-6 { font-family: "Source Serif 4", Georgia, serif; letter-spacing: -0.02em; }
+    .navbar-anph {
+      background: linear-gradient(120deg, var(--anph-nav-start), var(--anph-nav-end));
+      box-shadow: 0 4px 24px rgba(15, 118, 110, 0.25);
+    }
+    .hero-calendar {
+      position: relative;
+      margin-top: 56px;
+      padding: 2rem 0 2.5rem;
+      background: linear-gradient(135deg, var(--anph-nav-start) 0%, var(--anph-hero-end) 55%, #164e63 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-calendar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .hero-calendar .container { position: relative; z-index: 1; }
+    .hero-calendar a { color: #fff; }
+    .calendar-card {
+      border: 1px solid var(--anph-card-border) !important;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .calendar-card .card-header {
+      background: linear-gradient(180deg, #fff 0%, var(--bs-gray-100) 100%);
+      border-bottom: 1px solid var(--anph-card-border);
+      font-family: "Source Serif 4", Georgia, serif;
+    }
+    .table-calendar td { vertical-align: top; }
+    .col-time { white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    /* Row tint on cells so sticky columns stay opaque */
+    tr.row-reach > td { background-color: rgba(15, 118, 110, 0.06); }
+    tr.row-prime > td { background-color: rgba(14, 116, 144, 0.07); }
+    tr.row-reach:hover > td { background-color: rgba(15, 118, 110, 0.11) !important; }
+    tr.row-prime:hover > td { background-color: rgba(14, 116, 144, 0.12) !important; }
+    .calendar-table-shell {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(15, 118, 110, 0.08);
+    }
+    .table-scroll-inner {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-color: rgba(15, 118, 110, 0.45) var(--bs-gray-200);
+      scrollbar-width: thin;
+    }
+    .table-scroll-inner::-webkit-scrollbar {
+      height: 10px;
+    }
+    .table-scroll-inner::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, var(--anph-nav-start), var(--anph-nav-end));
+      border-radius: 999px;
+    }
+    .table-scroll-inner::-webkit-scrollbar-track {
+      background: var(--bs-gray-200);
+      border-radius: 999px;
+    }
+    .table-master {
+      --bs-table-border-color: rgba(15, 118, 110, 0.18);
+      font-size: 0.8125rem;
+    }
+    .table-master thead th {
+      position: sticky;
+      top: 56px;
+      z-index: 1010;
+      font-size: 0.65rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      padding: 0.55rem 0.5rem;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #115e59 0%, #0f766e 100%) !important;
+      color: #fff !important;
+      border-color: rgba(255,255,255,0.15) !important;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.2);
+    }
+    /* Sticky left: Date + Day stay visible when scrolling horizontally */
+    .table-master th:nth-child(1),
+    .table-master td:nth-child(1) {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      min-width: 4.5rem;
+      width: 4.5rem;
+      max-width: 5rem;
+      white-space: nowrap;
+      box-shadow: 4px 0 12px -4px rgba(15, 52, 48, 0.18);
+    }
+    .table-master th:nth-child(2),
+    .table-master td:nth-child(2) {
+      position: sticky;
+      left: 4.5rem;
+      z-index: 14;
+      min-width: 2.75rem;
+      width: 2.75rem;
+      box-shadow: 4px 0 12px -4px rgba(15, 52, 48, 0.14);
+    }
+    .table-master thead th:nth-child(1) {
+      z-index: 1030;
+      left: 0;
+    }
+    .table-master thead th:nth-child(2) {
+      z-index: 1029;
+      left: 4.5rem;
+    }
+    .table-master td:nth-child(3) {
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .table-master td:nth-child(9) {
+      min-width: 14rem;
+      max-width: 22rem;
+      font-weight: 500;
+      color: var(--bs-gray-800);
+      overflow-wrap: anywhere;
+    }
+    .table-master td:nth-child(10),
+    .table-master td:nth-child(11) {
+      min-width: 11rem;
+      max-width: 20rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--bs-secondary);
+    }
+    @media (max-width: 991.98px) {
+      .table-master { font-size: 0.75rem; }
+      .table-master thead th { font-size: 0.6rem; padding: 0.45rem 0.35rem; }
+      .table-master td { padding: 0.45rem 0.4rem; }
+    }
+    .badge-slot-a { background: var(--anph-nav-start) !important; }
+    .badge-slot-b { background: #0e7490 !important; }
+    .text-anph-accent { color: var(--anph-nav-start) !important; }
+    footer.site-footer {
+      border-top: 1px solid var(--anph-card-border);
+      background: #fff;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .table { font-size: 8pt; }
+      .hero-calendar { margin-top: 0; padding: 1rem 0; }
+      .table-master th,
+      .table-master td {
+        position: static !important;
+        left: auto !important;
+        box-shadow: none !important;
+        background: #fff !important;
+      }
+      tr.row-reach > td { background: #f0fdfa !important; }
+      tr.row-prime > td { background: #ecfeff !important; }
+      .calendar-table-shell { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark navbar-anph fixed-top no-print shadow-sm">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 d-flex align-items-center gap-2">
+        <i class="bi bi-calendar3 fs-4"></i>
+        <span class="fs-5 fw-semibold">AyosNegosyoPH · 2× daily calendar</span>
+      </span>
+      <a class="btn btn-outline-light btn-sm" href="Social-Strategy-Deliverable.html"><i class="bi bi-journal-text me-1"></i>Strategy doc</a>
+    </div>
+  </nav>
+
+  <header class="hero-calendar no-print">
+    <div class="container">
+      <p class="small mb-2 opacity-90"><i class="bi bi-clock me-1"></i>Timezone: Asia/Manila (PHT) · Growth focus: mas maraming <strong>reach, followers, at viewers</strong> — dalawang touchpoint bawat araw.</p>
+      <h1 class="h2 fw-bold mb-2">April 2026 — <span class="text-white-50">60 feed posts (2 per day)</span></h1>
+      <p class="lead mb-3 opacity-95">Handoff for graphic and video editors. Pillars align with <a class="text-white text-decoration-underline" href="Social-Strategy-Deliverable.html#pillars">Social-Strategy-Deliverable.html</a> Section 4.</p>
+      <ul class="small opacity-95 mb-2 ps-3">
+        <li><strong>Slot A — Reach (12:30 PHT):</strong> Mabilis na hook, saves/shares/comments, trending-style o tanong — target: algorithm at non-followers.</li>
+        <li><strong>Slot B — Prime (19:00 PHT):</strong> Mas malalim na demo, ROI, tao, vertical — mas malakas na CTA para sa <strong>live demo / PM</strong>.</li>
+      </ul>
+      <p class="small mb-0 opacity-90"><strong>Pairing rules:</strong> Iba ang title sa dalawang slot; light + deep. <strong>Fridays:</strong> Reach = micro-tip sa vertical ng linggo; Prime = buong vertical playbook. <strong>Growth extras (hindi hiwalay na row):</strong> optional Stories + i-boost ang top 2–3 Reach Reels kada linggo. I-refine ang oras gamit ang Meta “When your followers are online” kapag may data na sa <code class="text-dark bg-white bg-opacity-25 px-1 rounded">Audience Insights.html</code>.</p>
+    </div>
+  </header>
+
+  <div class="container py-4 py-lg-5">
+    <section class="card calendar-card shadow-sm mb-4">
+      <div class="card-header fw-semibold py-3"><i class="bi bi-calendar-week me-2 text-secondary"></i>Weekly rhythm — Prime slot (evening) + Reach ideas (midday)</div>
+      <div class="card-body">
+        <div class="table-responsive rounded-3 border">
+          <table class="table table-sm table-bordered table-hover mb-0 bg-white">
+            <thead class="table-light"><tr><th>Day</th><th>Prime pillar (19:00)</th><th>Prime format</th><th>Reach (12:30) bias</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>Pain → control</td><td>Reel 15–45s</td><td>Comment bait, POV, “this or that”</td></tr>
+              <tr><td>Tuesday</td><td>Dashboard clarity</td><td>Reel / screen-record</td><td>Hot take, bago/after text, 15s trend</td></tr>
+              <tr><td>Wednesday</td><td>ROI &amp; sulit</td><td>Carousel or static</td><td>3-slide quick poll carousel o 1 tanong Reel</td></tr>
+              <tr><td>Thursday</td><td>People &amp; trust</td><td>Reel / interview</td><td>Stitch-style prompt, relatable skit</td></tr>
+              <tr><td>Friday</td><td>Vertical playbook</td><td>Reel or carousel</td><td>15s echo ng vertical (sari-sari → mini-mart → milk tea → resto)</td></tr>
+              <tr><td>Saturday</td><td>Authority / community</td><td>Reel BTS / collab</td><td>Teaser, OOTD office, quick myth</td></tr>
+              <tr><td>Sunday</td><td>Educational / recap</td><td>Carousel or single</td><td>Chill quote, 1 habit, save-worthy micro-tip</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted mt-2 mb-0"><strong>Stories (optional):</strong> Daily 1–3 frames — poll, link sticker (“PM demo”), repost best Reach Reel.</p>
+      </div>
+    </section>
+
+    <section class="card calendar-card shadow-sm mb-4">
+      <div class="card-header fw-semibold py-3"><i class="bi bi-palette me-2 text-secondary"></i>Specs for creatives</div>
+      <div class="card-body small text-secondary">
+        <ul class="mb-0">
+          <li><strong class="text-dark">Slot A Reach:</strong> Unang frame = <strong class="text-dark">pattern interrupt</strong>; lagyan ng <strong class="text-dark">comment CTA</strong> (“Sagot sa comment: ___”, “Team A o Team B?”) para sa signals sa algorithm.</li>
+          <li><strong class="text-dark">Reels:</strong> 9:16 safe zone; burned-in Taglish; <strong class="text-dark">2s end card</strong> logo + CTA. Reach = mas maikli (15–25s) kung kaya.</li>
+          <li><strong class="text-dark">Carousels:</strong> 1080×1350 or 1080×1080; max 7 slides; one idea per slide.</li>
+          <li><strong class="text-dark">Brand voice:</strong> Simple, malinaw — <em>Mas Maayos na Negosyo, Mas Malaking Kita</em> kung bagay.</li>
+          <li><strong class="text-dark">Legal:</strong> “Halimbawa lang” sa numero; blur sensitive UI data.</li>
+          <li><strong class="text-dark">TikTok:</strong> Unahin i-crosspost ang Reach Reels + pinakamalakas na Prime hooks; trim 1s hook.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mb-4" id="schedule">
+      <h2 class="h4 mb-2">April 2026 — master schedule <span class="text-secondary fw-normal fs-6">(sorted by date, then time)</span></h2>
+      <p class="small text-secondary mb-2">Default platform: <strong class="text-dark">FB + IG</strong> mirror. <strong class="text-dark">TikTok:</strong> lalo na Reach + selected Prime. <span class="badge badge-slot-a">A = Reach</span> <span class="badge badge-slot-b">B = Prime</span></p>
+      <p class="d-lg-none d-flex align-items-center gap-2 small text-secondary mb-0"><i class="bi bi-arrow-left-right flex-shrink-0 text-anph-accent"></i><span>Swipe sideways to see every column; Date and Day stay pinned.</span></p>
+    </section>
+
+    <div class="calendar-table-shell border bg-white mt-2">
+      <div class="table-scroll-inner">
+      <table class="table table-sm table-bordered table-calendar table-master mb-0 bg-white table-hover">
+        <colgroup>
+          <col class="col-w-date">
+          <col class="col-w-day">
+          <col class="col-w-slot">
+          <col class="col-w-goal">
+          <col class="col-w-time">
+          <col class="col-w-platform">
+          <col class="col-w-format">
+          <col class="col-w-pillar">
+          <col class="col-w-title">
+          <col class="col-w-shot">
+          <col class="col-w-caption">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Day</th>
+            <th scope="col">Slot</th>
+            <th scope="col">Goal</th>
+            <th scope="col" class="col-time">Time</th>
+            <th scope="col">Platform</th>
+            <th scope="col">Format</th>
+            <th scope="col">Pillar</th>
+            <th scope="col">Working title</th>
+            <th scope="col">Shot list / assets</th>
+            <th scope="col">Caption direction</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-reach"><td>Apr 1</td><td>Wed</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 18s</td><td>Hook / ROI tease</td><td>“Stop scroll: ilang ‘system’ ang gamit mo (notebook + POS + Excel)?”</td><td class="small">Quick cuts: stack ng notebook, phone, laptop. Text: “+1 kada layer ng gulo.” End: “Gusto mo isang dashboard?” + comment CTA.</td><td class="small">Comment: <em>ilan ang sagot mo — 1, 2, o 3+?</em> #negosyo</td></tr>
+          <tr class="row-prime"><td>Apr 1</td><td>Wed</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (6)</td><td>ROI &amp; sulit</td><td>“₱1,499/month: ano ang kasama (walang tago)”</td><td class="small">(1) Cover. (2–5) POS, inventory, payroll, attendance, dashboard. (6) PM CTA. Presyo i-verify sa latest offer.</td><td class="small"><em>Listahan muna bago debate sa presyo.</em> #AyosNegosyoPH #POS</td></tr>
+
+          <tr class="row-reach"><td>Apr 2</td><td>Thu</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Single / text Reel</td><td>Engagement</td><td>“Notebook o app — saan mas kampi ang team mo?”</td><td class="small">Split screen props; 12s; end: “Prime post mamaya: paano turuan ang cashier.”</td><td class="small">Poll sa comments: <strong>NB</strong> o <strong>APP</strong>. #team</td></tr>
+          <tr class="row-prime"><td>Apr 2</td><td>Thu</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 30s</td><td>People &amp; trust</td><td>“15 minutes lang: paano turuan ang cashier (walang attitude)”</td><td class="small">Chaotic counter → 3-step demo. Consent kung may mukha.</td><td class="small"><em>Hindi kailangan tech expert.</em> #tindahan</td></tr>
+
+          <tr class="row-reach"><td>Apr 3</td><td>Fri</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 16s</td><td>Vertical tease · sari-sari</td><td>“Fast-moving ba ang alak o ang chichiria — alin ang mas kinakabahan ka?”</td><td class="small">Rack B-roll 6s + text; humor; end: “Full tips 7PM.”</td><td class="small">Comment ang top SKU mo. #sarisari</td></tr>
+          <tr class="row-prime"><td>Apr 3</td><td>Fri</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>Vertical · sari-sari</td><td>“Sari-sari: aling SKU ang dapat laging may stock?”</td><td class="small">Top 5 list; “may system = kita ang galaw.”</td><td class="small"><em>Hula o data?</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 4</td><td>Sat</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 15s</td><td>Myth / authority</td><td>“True or false: kailangan ng ERP ang sari-sari?”</td><td class="small">Big TRUE/FALSE cards; punchline 3s.</td><td class="small">Sagot sa comment T o F. #SME</td></tr>
+          <tr class="row-prime"><td>Apr 4</td><td>Sat</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 40s</td><td>Authority / community</td><td>“Tanong ngayong Sabado: integrated ba talaga kailangan?”</td><td class="small">Talking head; 3 bullets; optional collab split.</td><td class="small"><em>Walang corporate jargon.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 5</td><td>Sun</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Reel 20s / single</td><td>Educational tease</td><td>“Linggo tanong: alam mo ba ang net kahapon — oo, hindi, o hula?”</td><td class="small">Chill aesthetic; 1 owner actor; soft humor.</td><td class="small">Comment: Oo / Hindi / Hula. #finance</td></tr>
+          <tr class="row-prime"><td>Apr 5</td><td>Sun</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (5)</td><td>Educational</td><td>“5 signs na bulag ka sa tunay na kita (checklist)”</td><td class="small">One sign per slide; last slide soft demo CTA.</td><td class="small"><em>I-save ang checklist.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 6</td><td>Mon</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 18s</td><td>Pain tease</td><td>“3 salita lang: describe ang inventory mo ngayon.”</td><td class="small">Green screen or text-on-cup; fast pacing.</td><td class="small">Comment ang 3 words — babasahin namin ang ilan. #inventory</td></tr>
+          <tr class="row-prime"><td>Apr 6</td><td>Mon</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 25s</td><td>Pain → control</td><td>“POV: 11 PM ka pa nagta-type ng benta sa Excel”</td><td class="small">Lamp + laptop; relatable; punchline.</td><td class="small"><em>Sino relate?</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 7</td><td>Tue</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 15s</td><td>Hot take</td><td>“Unpopular opinion: POS lang hindi enough kung ___”</td><td class="small">Text-only Reel; last line cut to “tap for part 2” → Prime.</td><td class="small">Comment kung sang-ayon ka. #POS</td></tr>
+          <tr class="row-prime"><td>Apr 7</td><td>Tue</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 45s</td><td>Dashboard clarity</td><td>“Screen record: isang login, apat na bagay (POS to payroll)”</td><td class="small">Blur dummy data; captions per step.</td><td class="small"><em>Wag paghiwalayin ang datos.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 8</td><td>Wed</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Carousel (3)</td><td>Engagement</td><td>“Guess: magkano oras sa encoding — A) 30min B) 2hr C) buong gabi?”</td><td class="small">3 slides A/B/C graphic; playful; disclaimer guess lang.</td><td class="small">Comment A/B/C; mamaya: hidden cost post.</td></tr>
+          <tr class="row-prime"><td>Apr 8</td><td>Wed</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG</td><td>Static / carousel</td><td>ROI &amp; sulit</td><td>“Hidden cost ng double encoding (halimbawa lang ang numero)”</td><td class="small">Infographic or 4-slide; must disclaimer.</td><td class="small">Halimbawa lang. #ROI</td></tr>
+
+          <tr class="row-reach"><td>Apr 9</td><td>Thu</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 16s</td><td>Relatable</td><td>“Payroll day be like: ___ (fill blank)”</td><td class="small">Meme energy; walang staff shame; funny props.</td><td class="small">Fill blank sa comment. #payroll</td></tr>
+          <tr class="row-prime"><td>Apr 9</td><td>Thu</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 30s</td><td>People &amp; trust</td><td>“Attendance na patas: menos away sa sweldo”</td><td class="small">Logbook vs digital skit.</td><td class="small"><em>Wasan ang gray area.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 10</td><td>Fri</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 15s</td><td>Vertical tease · mini-mart</td><td>“Aling aisle ang pinaka-misteryo sa stock mo?”</td><td class="small">Quick aisle pan; text overlay.</td><td class="small">Comment aisle number / category. #minimart</td></tr>
+          <tr class="row-prime"><td>Apr 10</td><td>Fri</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>Vertical · mini-mart</td><td>“Mini-mart: paano i-spot ang slow movers bago ma-stuck ang pera”</td><td class="small">Aisle B-roll; mock report.</td><td class="small"><em>Capital mo ba naka-tengga?</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 11</td><td>Sat</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 12s</td><td>BTS tease</td><td>“May nag-PM ng demo — coffee muna bago sagot”</td><td class="small">Office sip; relatable; CTA “full onboarding 7PM.”</td><td class="small">Tag ka ng kakilalang negosyante. #SME</td></tr>
+          <tr class="row-prime"><td>Apr 11</td><td>Sat</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>Authority / community</td><td>“Behind the scenes: paano namin ino-onboard ang bagong store”</td><td class="small">3-step onboarding B-roll.</td><td class="small"><em>Transparency builds trust.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 12</td><td>Sun</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Single image</td><td>Debate starter</td><td>“Ang problema: system o habit? (tapusin sa comments)”</td><td class="small">Bold split graphic black/white text.</td><td class="small">Debate sa comments; Prime mamaya myth bust POS.</td></tr>
+          <tr class="row-prime"><td>Apr 12</td><td>Sun</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG</td><td>Single image</td><td>Educational</td><td>“Myth bust: ‘POS lang sapat na’ — kailan hindi?”</td><td class="small">Quote card + bullets sa caption.</td><td class="small">#POS — follow for part 2 Reel.</td></tr>
+
+          <tr class="row-reach"><td>Apr 13</td><td>Mon</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 18s</td><td>Engagement</td><td>“May inventory check ka ba linggo-linggo — OO o WALEY?”</td><td class="small">Big text Reel; energetic.</td><td class="small">OO / WALEY sa comment. #stock</td></tr>
+          <tr class="row-prime"><td>Apr 13</td><td>Mon</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 30s</td><td>Pain → control</td><td>“3 senyales na may tagas ang inventory (hindi mo napapansin)”</td><td class="small">Fast cuts; hopeful end.</td><td class="small"><em>Check bago mag-sisi.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 14</td><td>Tue</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 18s</td><td>Question</td><td>“Una mong tinitingnan bago magbukas ng tindahan — sales, stock, o kape?”</td><td class="small">3 props; quick cuts.</td><td class="small">Comment 1 word. #negosyo</td></tr>
+          <tr class="row-prime"><td>Apr 14</td><td>Tue</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 40s</td><td>Dashboard clarity</td><td>“Low stock alert: demo in real time (mock data)”</td><td class="small">Screen record; alert pop.</td><td class="small"><em>Bestseller mo protektahan.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 15</td><td>Wed</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Static</td><td>Poll</td><td>“Yes/No graphic: may payroll dispute ka na?”</td><td class="small">Clean Y/N split; brand colors.</td><td class="small">Comment Yes o No; mamaya 7 tanong carousel.</td></tr>
+          <tr class="row-prime"><td>Apr 15</td><td>Wed</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (7)</td><td>ROI &amp; sulit</td><td>“Bago mag-reklamo sa presyo: 7 tanong sa sarili mo (slides)”</td><td class="small">Slide 7 “3+ yes = usap tayo.”</td><td class="small">#businessowner</td></tr>
+
+          <tr class="row-reach"><td>Apr 16</td><td>Thu</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 20s</td><td>UGC style</td><td>“Sabihin ang problema sa benta sa isang hininga (challenge)”</td><td class="small">Host demo; funny out of breath; no fake claims.</td><td class="small">Duet/stitch invite. #benta</td></tr>
+          <tr class="row-prime"><td>Apr 16</td><td>Thu</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 30s</td><td>People &amp; trust</td><td>“Testimonial style: ‘Dati notebook, ngayon may report’ (sample)”</td><td class="small">Label “Sample scenario” kung scripted.</td><td class="small">Transparency sa totoong users.</td></tr>
+
+          <tr class="row-reach"><td>Apr 17</td><td>Fri</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 15s</td><td>Vertical tease · milk tea</td><td>“Peak hour: order #47 — kilala mo pa ba ang sunod?”</td><td class="small">Cups + stressed smile; humor.</td><td class="small">Comment kung relate sa F&amp;B. #milktea</td></tr>
+          <tr class="row-prime"><td>Apr 17</td><td>Fri</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>Vertical · milk tea</td><td>“Milk tea shop: shifts, wastage, at bestseller mix”</td><td class="small">Prep B-roll; pain text overlays.</td><td class="small"><em>Chaos sa peak?</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 18</td><td>Sat</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 18s</td><td>Objection hook</td><td>“Takot sa cloud? Comment lang ang top 1 fear mo.”</td><td class="small">Founder quick empathy; text list anim.</td><td class="small">Prime mamaya: sagot sa internet issue.</td></tr>
+          <tr class="row-prime"><td>Apr 18</td><td>Sat</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 30s</td><td>Authority / community</td><td>“Live-style Q&amp;A: ‘Paano kung mahina ang internet?’”</td><td class="small">Straight answer + checklist graphic.</td><td class="small">#support</td></tr>
+
+          <tr class="row-reach"><td>Apr 19</td><td>Sun</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Reel 22s</td><td>Habit</td><td>“Sunday reset: 1 habit sa negosyo na papalitan mo ngayong linggo”</td><td class="small">Calm tone; owner on couch; text overlay.</td><td class="small">Comment ang habit. #productivity</td></tr>
+          <tr class="row-prime"><td>Apr 19</td><td>Sun</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (5)</td><td>Educational</td><td>“Notebook vs Dashboard: same araw, ibang gabi (before/after)”</td><td class="small">Split aesthetic; save-worthy.</td><td class="small">I-save. #AyosNegosyoPH</td></tr>
+
+          <tr class="row-reach"><td>Apr 20</td><td>Mon</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 16s</td><td>Debate</td><td>“Dalawa ang sagot sa ‘magkano benta?’ — red flag ba?”</td><td class="small">2 people hold different signs; quick.</td><td class="small">Red flag o normal? Comment. #benta</td></tr>
+          <tr class="row-prime"><td>Apr 20</td><td>Mon</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 25s</td><td>Pain → control</td><td>“‘Magkano benta natin?’ — iba-iba ang sagot (skit)”</td><td class="small">Facepalm ending; product tease.</td><td class="small"><em>Iisa ang dapat na sagot.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 21</td><td>Tue</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 12s</td><td>Trend</td><td>“Before/After text flip: ‘Bulag sa numero’ → ‘___’”</td><td class="small">CapCut style 2-frame flip; last word “may dashboard.”</td><td class="small">Complete sa comment ang After. #fyp</td></tr>
+          <tr class="row-prime"><td>Apr 21</td><td>Tue</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 45s</td><td>Dashboard clarity</td><td>“Tour: sales today + top SKUs + expenses snapshot”</td><td class="small">3 zones sa screen.</td><td class="small"><em>Isang tingin.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 22</td><td>Wed</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Carousel (3)</td><td>Self-rate</td><td>“I-rate ang clarity ng negosyo mo: 1–10 (slide 2: ano ang +1 mo?)”</td><td class="small">3 slides playful; last “PM kung 6 pababa.”</td><td class="small">Comment score. #clarity</td></tr>
+          <tr class="row-prime"><td>Apr 22</td><td>Wed</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (6)</td><td>ROI &amp; sulit</td><td>“Sulit ba? 6 bagay na dapat sukatin bago mag-subscribe”</td><td class="small">Metrics list; no fake guarantees.</td><td class="small">PM for worksheet. #decision</td></tr>
+
+          <tr class="row-reach"><td>Apr 23</td><td>Thu</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Reel 15s / text</td><td>Community</td><td>“Ilan ang staff mo? 1–3, 4–10, 10+?”</td><td class="small">3 buckets on screen; pause last frame.</td><td class="small">Comment bucket; Prime: HR tips.</td></tr>
+          <tr class="row-prime"><td>Apr 23</td><td>Thu</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>People &amp; trust</td><td>“HR maliit na team: paano mag-set ng fair rules nang walang awkward”</td><td class="small">Warm tone; bullets.</td><td class="small">#HR</td></tr>
+
+          <tr class="row-reach"><td>Apr 24</td><td>Fri</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 15s</td><td>Vertical tease · resto</td><td>“Anong ulam ang pinakamabilis maubos — at bakit mahirap i-track?”</td><td class="small">Steam plate B-roll; humor.</td><td class="small">Comment ulam code. #foodbusiness</td></tr>
+          <tr class="row-prime"><td>Apr 24</td><td>Fri</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 40s</td><td>Vertical · small resto</td><td>“Carinderia / maliit na resto: margin view na maintindihan (halimbawa)”</td><td class="small">Disclaimer sample numbers.</td><td class="small"><em>Walang accountant English.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 25</td><td>Sat</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 10s</td><td>Teaser</td><td>“May kasama kami mamaya — abangan (supplier/accountant edition)”</td><td class="small">Text + logo sting; mystery guest optional.</td><td class="small">Guess kung sino sa comment. #partners</td></tr>
+          <tr class="row-prime"><td>Apr 25</td><td>Sat</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>Authority / community</td><td>“Collab frame: supplier/accountant angle (guest 20s + ANPH 15s)”</td><td class="small">Split template; fallback internal expert.</td><td class="small">#partners</td></tr>
+
+          <tr class="row-reach"><td>Apr 26</td><td>Sun</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Single / carousel (2)</td><td>This or that</td><td>“This or that: Gabi mag-compute vs Maagang report?”</td><td class="small">Bold A/B graphic; brand colors.</td><td class="small">A o B sa comment. #recap</td></tr>
+          <tr class="row-prime"><td>Apr 26</td><td>Sun</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (4)</td><td>Educational</td><td>“April recap: 4 lessons mula sa ating posts (i-save)”</td><td class="small">Themes + May teaser.</td><td class="small">Community feel.</td></tr>
+
+          <tr class="row-reach"><td>Apr 27</td><td>Mon</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 18s</td><td>Hot take</td><td>“Branch 2 na plano mo pero branch 1 pa lang ang gulo — agree?”</td><td class="small">Nod yes/no exaggerated; text hook.</td><td class="small">Agree/Disagree comment. #branch</td></tr>
+          <tr class="row-prime"><td>Apr 27</td><td>Mon</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 30s</td><td>Pain → control</td><td>“Kapag may branch 2 na: bakit hindi pwedeng ‘bahala na’ ang sistema sa branch 1”</td><td class="small">Map graphic optional.</td><td class="small"><em>Standardize muna.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 28</td><td>Tue</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 16s</td><td>Meme</td><td>“Payroll day energy: ___ (1 word sa comment)”</td><td class="small">Exaggerated tired joy; respectful to staff.</td><td class="small">1 word only. #payroll</td></tr>
+          <tr class="row-prime"><td>Apr 28</td><td>Tue</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 35s</td><td>Dashboard clarity</td><td>“Payroll week: saan galing ang oras at absent? (screen demo)”</td><td class="small">Screen + calendar; respectful.</td><td class="small"><em>Wasan ang dispute.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 29</td><td>Wed</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG + TT</td><td>Reel 15s</td><td>Hook</td><td>“3-second rule: bakit ‘integrated’ ang keyword?”</td><td class="small">Count 3-2-1; quick text explosions.</td><td class="small">Save + share; Prime mamaya 5-slide explainer.</td></tr>
+          <tr class="row-prime"><td>Apr 29</td><td>Wed</td><td>B · Prime</td><td>Leads</td><td class="col-time">19:00</td><td>FB + IG</td><td>Carousel (5)</td><td>ROI &amp; sulit</td><td>“Ano ang ‘all-in-one’ sa AyosNegosyoPH? (5 slides, plain language)”</td><td class="small">Last slide PM CTA.</td><td class="small"><em>Walang mystery.</em></td></tr>
+
+          <tr class="row-reach"><td>Apr 30</td><td>Thu</td><td>A · Reach</td><td>Reach</td><td class="col-time">12:30</td><td>FB + IG</td><td>Reel 18s</td><td>Engagement</td><td>“Month-end bukas: kalmado ka ba — YES / HINDI / BAHALA NA?”</td><td class="small">3 cards; owner facial expressions.</td><td class="small">Comment Y/H/B; Prime: peaceful close.</td></tr>
+          <tr class="row-prime"><td>Apr 30</td><td>Thu</td><td>B · Prime</td><td>Trust</td><td class="col-time">19:00</td><td>FB + IG + TT</td><td>Reel 40s</td><td>People &amp; trust</td><td>“End of month: paano mag-close ng buwan nang may peace of mind”</td><td class="small">Calm pacing; testimonial-style ok.</td><td class="small"><em>Closing time — kalmado.</em> #monthlyclose</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <footer class="site-footer text-muted small py-4 px-3 text-center rounded-3">
+      <p class="mb-0"><i class="bi bi-calendar-check me-1"></i>AyosNegosyoPH · April 2026 · 60 feed posts · Slot A = Reach 12:30 · Slot B = Prime 19:00</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AyosNegosyoPH — Social Media Strategy &amp; Content Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --anph-nav-start: #0f766e;
+      --anph-nav-end: #0e7490;
+      --anph-hero-end: #155e75;
+      --anph-surface: #f0fdfa;
+      --anph-card-border: rgba(15, 118, 110, 0.12);
+    }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      scroll-padding-top: 80px;
+      background: linear-gradient(180deg, var(--bs-gray-100) 0%, var(--anph-surface) 420px, var(--bs-gray-100) 100%);
+    }
+    h1, h2, .display-6 {
+      font-family: "Source Serif 4", Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .section-anchor { scroll-margin-top: 80px; }
+    .toc-sticky { position: sticky; top: 88px; }
+    .text-anph-accent { color: var(--anph-nav-start) !important; }
+    .navbar-anph {
+      background: linear-gradient(120deg, var(--anph-nav-start), var(--anph-nav-end));
+      box-shadow: 0 4px 24px rgba(15, 118, 110, 0.25);
+    }
+    .navbar-anph .nav-link { font-weight: 500; }
+    .navbar-anph .nav-link:hover { opacity: 0.92; }
+    .hero-anph {
+      position: relative;
+      margin-top: 56px;
+      padding: 3rem 0 3.5rem;
+      background: linear-gradient(135deg, var(--anph-nav-start) 0%, var(--anph-hero-end) 55%, #164e63 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-anph::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .hero-anph .container { position: relative; z-index: 1; }
+    .strategy-card {
+      border: 1px solid var(--anph-card-border) !important;
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .strategy-card .card-header {
+      background: linear-gradient(180deg, #fff 0%, var(--bs-gray-100) 100%);
+      border-bottom: 1px solid var(--anph-card-border);
+    }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--anph-nav-start), var(--anph-nav-end));
+      border-radius: 0.5rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .table-anph {
+      --bs-table-border-color: rgba(15, 118, 110, 0.15);
+    }
+    .table-anph thead th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      color: var(--bs-secondary);
+      border-bottom-width: 1px;
+      background: var(--bs-gray-100);
+    }
+    .table-anph tbody td { vertical-align: top; }
+    .pillar-card {
+      border: 1px solid var(--anph-card-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .pillar-card:hover {
+      box-shadow: 0 0.75rem 2rem rgba(15, 118, 110, 0.12) !important;
+    }
+    .pillar-card .card-header {
+      border-bottom: none;
+      padding: 0.875rem 1.25rem;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      background: linear-gradient(120deg, var(--anph-nav-start), var(--anph-nav-end));
+      color: #fff;
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: rgba(15, 118, 110, 0.08);
+      color: var(--anph-nav-start);
+      box-shadow: none;
+    }
+    .accordion-button:focus { box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.2); }
+    footer.site-footer {
+      border-top: 1px solid var(--anph-card-border);
+      background: #fff;
+    }
+    @media print {
+      .navbar, .toc-sticky, .btn-toc-mobile { display: none !important; }
+      .hero-anph { margin-top: 0; padding: 1.5rem 0; }
+      .section-anchor { scroll-margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-anph fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#"><i class="bi bi-diagram-3 me-2"></i>AyosNegosyoPH Strategy</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#strategy">Social strategy</a></li>
+          <li class="nav-item"><a class="nav-link" href="#psychology">Audience psychology</a></li>
+          <li class="nav-item"><a class="nav-link" href="#authority">Authority positioning</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pillars">Content pillars</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-anph">
+    <div class="container">
+      <p class="small mb-2 opacity-90"><i class="bi bi-file-earmark-text me-1"></i>Internal deliverable · Based on project-scope research &amp; weekly-report metrics</p>
+      <h1 class="display-6 fw-bold mb-3">AyosNegosyoPH — Social Media Strategy &amp; Content Framework</h1>
+      <p class="lead mb-0 col-lg-10 opacity-95">Mas Maayos na Negosyo, Mas Malaking Kita — positioning, audience psychology, founder-led authority, and five conversion pillars in one Bootstrap document.</p>
+    </div>
+  </header>
+
+  <div class="container py-4 py-lg-5">
+    <button class="btn btn-outline-secondary btn-sm d-lg-none mb-3 btn-toc-mobile" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas">
+      <i class="bi bi-list-ul me-1"></i>Contents
+    </button>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5 mb-0" id="tocOffcanvasLabel">On this page</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-0">
+        <div class="list-group list-group-flush">
+          <a class="list-group-item list-group-item-action py-3" href="#strategy" data-bs-dismiss="offcanvas"><span class="text-anph-accent fw-semibold me-2">1.</span>Full social media strategy</a>
+          <a class="list-group-item list-group-item-action py-3" href="#psychology" data-bs-dismiss="offcanvas"><span class="text-anph-accent fw-semibold me-2">2.</span>Audience psychology</a>
+          <a class="list-group-item list-group-item-action py-3" href="#authority" data-bs-dismiss="offcanvas"><span class="text-anph-accent fw-semibold me-2">3.</span>Authority positioning</a>
+          <a class="list-group-item list-group-item-action py-3" href="#pillars" data-bs-dismiss="offcanvas"><span class="text-anph-accent fw-semibold me-2">4.</span>Content pillars</a>
+        </div>
+        <div class="p-3 small text-muted border-top bg-light">
+          <p class="mb-2"><strong class="text-dark">Website:</strong> <a href="https://ayosnegosyoph.com" target="_blank" rel="noopener">ayosnegosyoph.com</a></p>
+          <p class="mb-0">Demographic cells in <code>Audience Insights.html</code> are still placeholders — paste Meta Business Suite “People” data when available to tighten targeting copy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 g-xl-5">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="card toc-sticky shadow-sm border-0" style="border: 1px solid var(--anph-card-border) !important;">
+          <div class="card-header bg-white fw-semibold py-3 border-bottom"><i class="bi bi-bookmarks me-2 text-secondary"></i>On this page</div>
+          <div class="list-group list-group-flush small">
+            <a class="list-group-item list-group-item-action py-2" href="#strategy">1. Full social media strategy</a>
+            <a class="list-group-item list-group-item-action py-2" href="#psychology">2. Audience psychology</a>
+            <a class="list-group-item list-group-item-action py-2" href="#authority">3. Authority positioning</a>
+            <a class="list-group-item list-group-item-action py-2" href="#pillars">4. Content pillars</a>
+          </div>
+          <div class="card-body small text-muted border-top bg-light">
+            <p class="mb-2"><strong class="text-dark">Website:</strong> <a href="https://ayosnegosyoph.com" target="_blank" rel="noopener">ayosnegosyoph.com</a></p>
+            <p class="mb-0">Demographic cells in <code>Audience Insights.html</code> are still placeholders — paste Meta Business Suite “People” data when available to tighten targeting copy.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="col-lg-9">
+        <!-- SECTION 1 -->
+        <section id="strategy" class="section-anchor strategy-card card shadow-sm mb-4">
+          <div class="card-header py-3 px-4 d-flex align-items-center gap-3">
+            <span class="section-badge">1</span>
+            <h2 class="h4 mb-0">Full social media strategy</h2>
+          </div>
+          <div class="card-body p-4 p-md-5">
+
+            <h3 class="h5 mt-0 text-primary-emphasis fw-semibold">Executive snapshot</h3>
+            <p class="text-secondary">AyosNegosyoPH sells an <strong class="text-dark">all-in-one business management system</strong> (POS, sales monitoring, inventory, payroll, attendance) to Filipino SME owners who live in <strong class="text-dark">manual notebooks, Excel, Messenger updates, and fragmented tools</strong>. Social media’s job is not “likes” alone — it is to create <strong class="text-dark">recognition</strong> (integrated + Pinoy-friendly), <strong class="text-dark">trust</strong> (proof, support, clarity), and <strong class="text-dark">demo conversations</strong> that convert to trials and subscriptions.</p>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Brand positioning</h3>
+            <p class="text-secondary"><strong class="text-dark">One-liner:</strong> Abot-kayang, Pinoy-made, all-in-one system — POS, inventory, payroll, at attendance sa iisang real-time dashboard; hindi kailangan maging tech expert.</p>
+            <p class="text-secondary"><strong class="text-dark">Onlyness (vs alternatives):</strong></p>
+            <ul class="text-secondary">
+              <li><strong class="text-dark">Vs POS-only:</strong> Checkout lang ang natapos; back-office (stock, oras, sweldo) naiiwan pa rin sa spreadsheet at logbook. AyosNegosyoPH ties modules so data flows together.</li>
+              <li><strong class="text-dark">Vs patchwork tools:</strong> POS + Sheets + logbook = double encoding, delayed reports, at “mysterious” losses. One dashboard = single source of truth.</li>
+              <li><strong class="text-dark">Vs heavy ERP:</strong> Madalas pang-corporate, mahal, at overwhelming sa maliliit na tindahan at kainan. ANPH stays simple, localized, and SME-priced.</li>
+            </ul>
+            <p class="mb-0 text-secondary"><strong class="text-dark">Voice &amp; tone:</strong> Simple, malinaw, Taglish-friendly; practical at solution-oriented — aligned with brand guidelines.</p>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Platforms and roles</h3>
+            <div class="table-responsive rounded-3 border shadow-sm">
+              <table class="table table-anph table-hover align-middle mb-0 bg-white">
+                <thead>
+                  <tr>
+                    <th class="ps-4">Platform</th>
+                    <th>Role</th>
+                    <th class="pe-4">Content emphasis</th>
+                  </tr>
+                </thead>
+                <tbody class="text-secondary small">
+                  <tr>
+                    <td class="ps-4"><strong class="text-dark">Facebook</strong></td>
+                    <td>Primary discovery, community, and conversion</td>
+                    <td class="pe-4">Reels + images + carousels; negosyo groups; <strong class="text-dark">Messenger CTAs</strong> (“PM for live demo”); event-style live Q&amp;A</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4"><strong class="text-dark">Instagram</strong></td>
+                    <td>Reach + younger staff/owners scrolling</td>
+                    <td class="pe-4">Reels (demos, skits, POV); Stories for polls and “quick tips”; Highlights for FAQs and pricing transparency</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4"><strong class="text-dark">TikTok</strong></td>
+                    <td>Top-of-funnel attention</td>
+                    <td class="pe-4">Short pain/solution skits, “day in the life ng tindera,” myth-busting (“POS lang pala hindi sapat?”)</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4"><strong class="text-dark">YouTube</strong></td>
+                    <td>Consideration &amp; SEO</td>
+                    <td class="pe-4">10–20 min walkthroughs: setup, inventory cycle, payroll week, multi-branch overview</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4"><strong class="text-dark">LinkedIn</strong> <span class="text-muted">(optional)</span></td>
+                    <td>Partners &amp; B2B</td>
+                    <td class="pe-4">Accountants, suppliers, chambers — “why integrated ops matter before audit season”</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Audience targeting (organic + paid)</h3>
+            <ul class="text-secondary">
+              <li><strong class="text-dark">Geography:</strong> Philippines; start with regions where you can support onboarding well (e.g. Metro Manila, CALABARZON, Central Luzon, key VisMin cities) then expand.</li>
+              <li><strong class="text-dark">Segments:</strong> Sari-sari / mini-mart / small grocery; milk tea / café / small resto / carinderia; growing retail SMEs with physical stores and staff.</li>
+              <li><strong class="text-dark">Interest stacks (examples):</strong> small business, negosyo tips, retail, restaurant business, franchise, POS, inventory management, GCash business, online selling (for overlap).</li>
+              <li><strong class="text-dark">Creative split:</strong> Separate hooks for <strong class="text-dark">retail/stock pain</strong> vs <strong class="text-dark">F&amp;B/shift &amp; wastage pain</strong> — same product, different opening scene.</li>
+            </ul>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Content direction</h3>
+            <ul class="text-secondary">
+              <li><strong class="text-dark">Hooks:</strong> Lead with pain (“Bulag ka ba sa tunay na kita?” “May tagas ba ang inventory?”) then show control (“Isang tingin: benta, stock, gastos”).</li>
+              <li><strong class="text-dark">Formats:</strong> Short screen recordings of the dashboard; before/after “notebook vs system”; objection series (mahal, hindi techy ang staff, internet).</li>
+              <li><strong class="text-dark">Align with your tracker:</strong> Double down on angles already in use — <strong class="text-dark">Problem/Solution</strong>, <strong class="text-dark">Service Solution / MvsR</strong>, <strong class="text-dark">Educational</strong>, and selective <strong class="text-dark">Behind the scenes</strong> for human trust.</li>
+            </ul>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Funnel and monetization</h3>
+            <ol class="text-secondary">
+              <li><strong class="text-dark">Awareness:</strong> Reels/TikTok/FB — relatable skits + bold pain headlines + quick product tease.</li>
+              <li><strong class="text-dark">Consideration:</strong> Carousels and YouTube — “Ano ang kasama sa system?”, module tour, ROI framing (always label illustrative numbers).</li>
+              <li><strong class="text-dark">Conversion:</strong> <strong class="text-dark">Lead form or Messenger</strong> → scheduled <strong class="text-dark">live Taglish demo</strong> → <strong class="text-dark">trial / subscription</strong> (affordable plan as stated in materials).</li>
+              <li><strong class="text-dark">Monetization streams:</strong> Primary = <strong class="text-dark">recurring subscription</strong> to AyosNegosyoPH; secondary = <strong class="text-dark">referral incentives</strong> for existing users; tertiary = <strong class="text-dark">partner channel</strong> (accountants, suppliers, business coaches) with simple co-branded content (e.g. collaborations like “MC Tech x ANPH” noted in weekly exports).</li>
+            </ol>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Growth goals — edit to your targets</h3>
+            <p class="text-muted small">No numeric growth goals exist in the repo; replace placeholders below with your real targets and dates.</p>
+            <div class="table-responsive rounded-3 border">
+              <table class="table table-sm table-striped table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>KPI</th>
+                    <th>Example target (placeholder)</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody class="small">
+                  <tr>
+                    <td>Monthly demo calls booked</td>
+                    <td>__</td>
+                    <td>From Messenger, form, or comment-to-DM</td>
+                  </tr>
+                  <tr>
+                    <td>Trial starts / month</td>
+                    <td>__</td>
+                    <td>Tag source: organic vs paid</td>
+                  </tr>
+                  <tr>
+                    <td>Follower growth (FB / IG)</td>
+                    <td>__</td>
+                    <td>Quality &gt; vanity; track saves/shares on demos</td>
+                  </tr>
+                  <tr>
+                    <td>Cost per lead (paid)</td>
+                    <td>₱__</td>
+                    <td>Optimize creative per vertical</td>
+                  </tr>
+                  <tr>
+                    <td>Engagement quality</td>
+                    <td>__ saves + __ shares / week</td>
+                    <td>Better signal than likes for B2B SME</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">What your weekly metrics imply — actions</h3>
+            <p class="text-secondary">Exports show <strong class="text-dark">very low absolute reach</strong> on many posts, with <strong class="text-dark">Reels often reaching more people than static images</strong>, while total tracked volume was <strong class="text-dark">73 posts / 40 engagements</strong> in the Timing &amp; Frequency sheet — typical of early pages or limited distribution.</p>
+            <ul class="text-secondary mb-0">
+              <li><strong class="text-dark">Distribution:</strong> Budget for <strong class="text-dark">boosted Reels</strong> or Advantage+ campaigns on best hooks; seed posts in relevant <strong class="text-dark">Facebook negosyo groups</strong> (follow group rules).</li>
+              <li><strong class="text-dark">Creative:</strong> Batch-produce Reels (same setup, 5 hooks) to learn faster than one-off posts.</li>
+              <li><strong class="text-dark">Posting time:</strong> Your sheet clusters tentative “best” times around <strong class="text-dark">late afternoon–evening (e.g. 18:00–22:00)</strong> and some midday slots — validate against Meta “When your followers are online” and adjust weekly.</li>
+              <li><strong class="text-dark">Tests:</strong> A/B <strong class="text-dark">Educational</strong> first frames vs <strong class="text-dark">Machine vs notebook (MvsR)</strong> first frames; keep a control CTA (“PM para sa live demo”).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="psychology" class="section-anchor strategy-card card shadow-sm mb-4">
+          <div class="card-header py-3 px-4 d-flex align-items-center gap-3">
+            <span class="section-badge">2</span>
+            <h2 class="h4 mb-0">Audience psychology breakdown</h2>
+          </div>
+          <div class="card-body p-4 p-md-5">
+            <p class="text-secondary">Grounded in Filipino retail/F&amp;B SME behavior: long hours, family-run teams, mobile-first habits, and high sensitivity to <em>sulit</em> spend.</p>
+
+            <div class="accordion" id="psychAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#psychFrustrations" aria-expanded="true" aria-controls="psychFrustrations">Frustrations (what drains them daily)</button>
+                </h3>
+                <div id="psychFrustrations" class="accordion-collapse collapse show" data-bs-parent="#psychAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-0 text-secondary">
+                      <li>Paulit-ulit na manual encoding ng benta, stock, at gastos sa notebook o Excel pagkatapos na magbantay buong araw.</li>
+                      <li>Walang consolidated view — kailangan pa magtanong sa staff o magbilang physically para lang malaman ang sitwasyon.</li>
+                      <li>Inventory na “may kulang” pero hindi masabi kung saan napunta; expired stock, out-of-stock sa fast movers, overstock sa mabagal.</li>
+                      <li>Payroll at attendance na sakit sa ulo — disputes, late/absent na hindi malinaw ang epekto sa cost.</li>
+                      <li>Hirap mag-scale ng branch dahil ang unang branch pa lang ay magulo na ang sistema.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#psychDesires" aria-expanded="false" aria-controls="psychDesires">Desires (what they want to feel and achieve)</button>
+                </h3>
+                <div id="psychDesires" class="accordion-collapse collapse" data-bs-parent="#psychAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-0 text-secondary">
+                      <li><strong class="text-dark">Control:</strong> “Hawak ko ang numero ng negosyo ko” — real-time visibility kahit wala sa store.</li>
+                      <li><strong class="text-dark">Clarity:</strong> Alamin kung alin ang tunay na kumikita — SKU, branch, o menu item.</li>
+                      <li><strong class="text-dark">Time back:</strong> Higit na oras sa pamilya at sa pagpapalago, hindi sa gabi pang encoding.</li>
+                      <li><strong class="text-dark">Status:</strong> Tindahan o resto na “level up” — moderno, propesyonal, hindi lang “tindahan style.”</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#psychFears" aria-expanded="false" aria-controls="psychFears">Fears (what stops them from buying or changing)</button>
+                </h3>
+                <div id="psychFears" class="accordion-collapse collapse" data-bs-parent="#psychAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-0 text-secondary">
+                      <li><strong class="text-dark">Hidden losses:</strong> “Baka may nalulugi ako na hindi ko nakikita.”</li>
+                      <li><strong class="text-dark">Wasted subscription:</strong> Baka hindi magamit ng staff o maging mas mabagal pa ang pila.</li>
+                      <li><strong class="text-dark">Tech &amp; internet:</strong> Crash, data loss, mahina ang connection — “Paano ang benta?”</li>
+                      <li><strong class="text-dark">Vendor trust:</strong> Baka mawala ang support pagkatapos magbayad.</li>
+                      <li><strong class="text-dark">People conflict:</strong> Takot mag-confront sa staff nang walang solid na data.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#psychHabits" aria-expanded="false" aria-controls="psychHabits">Daily habits around content and discovery</button>
+                </h3>
+                <div id="psychHabits" class="accordion-collapse collapse" data-bs-parent="#psychAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-0 text-secondary">
+                      <li>Scroll sa Facebook at short video apps sa pagitan ng benta, delivery, at bank run.</li>
+                      <li>Magtanong at mag-verify sa <strong class="text-dark">kapwa negosyante</strong> at business groups bago mag-commit.</li>
+                      <li>Gamitin ang Messenger / Viber para sa mabilisang tanong — gusto ang <strong class="text-dark">short, visual</strong> sagot, hindi mahabang manual.</li>
+                      <li>Manood ng “tips” at product demos na naka-Taglish at may konkretong eksena (tindahan, resibo, stockroom).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Scroll-stopping messaging angles</h3>
+            <div class="table-responsive rounded-3 border shadow-sm">
+              <table class="table table-anph table-hover align-middle mb-0 bg-white">
+                <thead>
+                  <tr>
+                    <th class="ps-4">Pain</th>
+                    <th class="pe-4">Sample hook patterns (Taglish)</th>
+                  </tr>
+                </thead>
+                <tbody class="text-secondary small">
+                  <tr>
+                    <td class="ps-4">Inventory / shrinkage</td>
+                    <td class="pe-4">“3 senyales na may tagas ang stock mo (hindi mo lang napapansin)” · “Bakit laging may kulang ang inventory pero okay ang benta?”</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">Blind spots sa kita</td>
+                    <td class="pe-4">“Mukhang kumita ka ngayon — pero totoo bang kumita?” · “Hindi na kailangang hulaan ang net mo pagkatapos magbenta.”</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">Payroll / attendance</td>
+                    <td class="pe-4">“Payroll dispute na ayaw mo nang ulitin — ganito iwas gulo.” · “Late nang late pero hindi mo alam magkano ang cost?”</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">Trust sa staff</td>
+                    <td class="pe-4">“Paano bantayan ang benta kahit wala ka sa store (nang hindi paranoia)?”</td>
+                  </tr>
+                  <tr>
+                    <td class="ps-4">Too many tools</td>
+                    <td class="pe-4">“POS + Excel + logbook = triple trabaho. Pwede bang isang dashboard na lang?”</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Trust-over-time topics (build proof, not hype)</h3>
+            <ul class="text-secondary mb-0">
+              <li><strong class="text-dark">Radical clarity:</strong> Exact inclusions sa plan, ano ang onboarding, ano ang support hours — transparency beats vague “all-in-one.”</li>
+              <li><strong class="text-dark">Staff reality:</strong> “First day ng cashier mo sa system” — training clips na nagpapakita na kayang-kaya ng non-techy.</li>
+              <li><strong class="text-dark">Honest limitations:</strong> Internet contingency at backup habits — builds credibility vs overpromising.</li>
+              <li><strong class="text-dark">Peer stories:</strong> Kwento ng kapwa negosyante (by vertical) na may specific before/after workflow, hindi lang testimonial quote.</li>
+              <li><strong class="text-dark">Ethical ROI:</strong> Illustrative math only, with disclaimer — aligns with buyers who ask “babalik ba agad sa kita?”</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="authority" class="section-anchor strategy-card card shadow-sm mb-4">
+          <div class="card-header py-3 px-4 d-flex align-items-center gap-3">
+            <span class="section-badge">3</span>
+            <h2 class="h4 mb-0">Authority positioning (founder-led)</h2>
+          </div>
+          <div class="card-body p-4 p-md-5">
+            <p class="text-secondary">Use a <strong class="text-dark">human face</strong> for AyosNegosyoPH — Filipino SME buyers trust <em>who</em> will stay with them after the sale. Replace all bracketed placeholders with real details.</p>
+
+            <div class="alert alert-info border-0 shadow-sm" style="background: rgba(13, 110, 253, 0.08);">
+              <i class="bi bi-info-circle me-2"></i><strong>Placeholders:</strong> [Founder Name] · [Title — e.g. Founder, CEO] · [One-paragraph story: bakit mo ginawa ang sistema at sino ang pinakaunang customer mo]
+            </div>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Category design (own a niche, not a feature)</h3>
+            <p class="text-secondary"><strong class="text-dark">Category:</strong> “Ang taga-ayos ng <em>day-to-day operations</em> ng maliliit na tindahan at kainan sa Pilipinas — POS, stock, oras, at sweldo sa isang sistema.”</p>
+            <p class="text-secondary"><strong class="text-dark">Not:</strong> Generic “tech influencer” or “POS reviewer” lang — those commoditize you. Your authority is <strong class="text-dark">integrated ops for Pinoy SMEs</strong> + <strong class="text-dark">teachable simplicity</strong>.</p>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Positioning statement (internal)</h3>
+            <p class="fst-italic mb-0 text-secondary border-start border-4 ps-3 py-2" style="border-color: var(--anph-nav-start) !important;">Si [Founder Name] ang [Title] na tumutulong sa mga negosyanteng Pilipino na gawing <strong class="text-dark">makita, masukat, at mas kontrolado</strong> ang kanilang araw-araw na operasyon — sa pamamagitan ng AyosNegosyoPH — nang hindi sila kailangang maging IT expert.</p>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Differentiators vs “everyone else”</h3>
+            <ul class="text-secondary">
+              <li><strong class="text-dark">Depth + integration:</strong> Hindi lang front-end; kaya mong ipakita ang <em>buong loop</em> mula benta → stock → oras → payroll.</li>
+              <li><strong class="text-dark">Local context:</strong> Real scenarios — mixed cash at e-wallet, pamilya ang staff, sari-sari at milk tea workflows.</li>
+              <li><strong class="text-dark">Respectful teaching:</strong> Taglish na diretso, walang pinapamaliit ang “late digital adopters.”</li>
+              <li><strong class="text-dark">Ethical marketing:</strong> No exaggerated ROI; use “halimbawa lang” numbers and focus on control and time saved.</li>
+            </ul>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">Five pillars of personal authority</h3>
+            <ol class="text-secondary">
+              <li><strong class="text-dark">Operator empathy:</strong> Regular content na nagpapakita na naintindihan mo ang pagod sa benta at gabi pang papel.</li>
+              <li><strong class="text-dark">Product literacy on camera:</strong> Live screen-share na mabilis at may linyang “ito ang makikita mo araw-araw.”</li>
+              <li><strong class="text-dark">Proof stack:</strong> Case stories, DMs answered publicly (with permission), onboarding snippets.</li>
+              <li><strong class="text-dark">Community presence:</strong> FB groups, collaborations (tulad ng partnership notes sa weekly exports), at Q&amp;A episodes.</li>
+              <li><strong class="text-dark">Reliable support narrative:</strong> Clear response expectations — “kailan ka namin masagot” — to counter vendor-trust fear.</li>
+            </ol>
+
+            <h3 class="h5 mt-4 text-primary-emphasis fw-semibold">90-day visibility checklist</h3>
+            <ul class="list-group mb-0 shadow-sm">
+              <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" disabled> Week 1–2: Pin fixed intro Reel + pinned post (sino ka, sino ang tinutulungan, paano mag-book ng demo).</li>
+              <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" disabled> Weekly: “Ask the operator” — sagutin 3 tanong mula sa comments/DM (screen record).</li>
+              <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" disabled> Monthly: 1 depth case (vertical-specific) — before/after workflow, with consent.</li>
+              <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" disabled> Monthly: 1 collaboration (supplier, coach, tech partner) para pumasok sa bagong audience.</li>
+              <li class="list-group-item"><input class="form-check-input me-2" type="checkbox" disabled> Quarterly: “State of your negosyo” mini-report — trends you see from users (anonymized), builds thought leadership.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="pillars" class="section-anchor strategy-card card shadow-sm mb-4">
+          <div class="card-header py-3 px-4 d-flex align-items-center gap-3">
+            <span class="section-badge">4</span>
+            <h2 class="h4 mb-0">Content pillars that convert</h2>
+          </div>
+          <div class="card-body p-4 p-md-5">
+            <p class="text-secondary">Each pillar lists <strong class="text-dark">objective</strong>, <strong class="text-dark">example post topics</strong>, and <strong class="text-dark">why it connects</strong> with your audience.</p>
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100 pillar-card shadow-sm">
+                  <div class="card-header">Pillar 1 — Pain → control</div>
+                  <div class="card-body">
+                    <p class="small text-secondary mb-2"><strong class="text-dark">Objective:</strong> Stop the scroll with shared frustration; move them to “may solusyon pala” — fuels reach and saves.</p>
+                    <p class="fw-semibold small mb-1 text-dark">Example topics</p>
+                    <ul class="small mb-3 text-secondary">
+                      <li>POV: 11 PM pa rin nagta-type ng benta sa Excel.</li>
+                      <li>3 signs may inventory leak — checklist sa caption.</li>
+                      <li>“Sino ang may hawak ng totoong numero?” (owner vs notebook)</li>
+                      <li>Skits: yung staff na tanungin mo “magkano benta?” at magkaiba ang sagot.</li>
+                      <li>Before/after: isang araw na may system vs wala.</li>
+                    </ul>
+                    <p class="small mb-0 text-secondary"><strong class="text-dark">Why it lands:</strong> Validates their stress and names fears (tagas, bulag sa kita) bago mo ipakita ang dashboard — mirrors <strong class="text-dark">Problem/Solution</strong> Reels na ginagamit na ninyo.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 pillar-card shadow-sm">
+                  <div class="card-header">Pillar 2 — Dashboard clarity (“isang tingin”)</div>
+                  <div class="card-body">
+                    <p class="small text-secondary mb-2"><strong class="text-dark">Objective:</strong> Show product truth fast — giit ng integrated POS + inventory + payroll + attendance.</p>
+                    <p class="fw-semibold small mb-1 text-dark">Example topics</p>
+                    <ul class="small mb-3 text-secondary">
+                      <li>60-second screen tour: benta ngayon, top SKUs, low stock alerts.</li>
+                      <li>Carousel: “Notebook vs Dashboard” same data, different speed.</li>
+                      <li>“Isang sistema” — isang login, apat na bagay na dati hiwalay.</li>
+                      <li>Live: sagutin “paano ko makikita ang ___?” habang nagde-demo.</li>
+                      <li>Feature deep dive: attendance → payroll link (walang jargon).</li>
+                    </ul>
+                    <p class="small mb-0 text-secondary"><strong class="text-dark">Why it lands:</strong> Buyers want <em>proof</em> na hindi sila bibili ng “madilim na box”; short demos match how they already discover tools — aligns sa <strong class="text-dark">Service Solution / MvsR</strong> content.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 pillar-card shadow-sm">
+                  <div class="card-header">Pillar 3 — ROI &amp; “sulit”</div>
+                  <div class="card-body">
+                    <p class="small text-secondary mb-2"><strong class="text-dark">Objective:</strong> De-risk the monthly fee; convert browsers into demo bookings.</p>
+                    <p class="fw-semibold small mb-1 text-dark">Example topics</p>
+                    <ul class="small mb-3 text-secondary">
+                      <li>“Ano eksaktong kasama?” — transparent listahan ng modules at support.</li>
+                      <li>Illustrative lang: kung ₱X araw-araw ang error/tagas vs subscription (may disclaimer).</li>
+                      <li>Oras na nasasave: encoding gabi-gabi → ilang minuto sa report.</li>
+                      <li>Compare hidden costs: double work, wrong orders, stock-outs.</li>
+                      <li>FAQ reel: “Mahal ba?” sagot sa tatlong parte (pera, oras, peace of mind).</li>
+                    </ul>
+                    <p class="small mb-0 text-secondary"><strong class="text-dark">Why it lands:</strong> Your market explicitly asks <em>sulit ba</em> at <em>babalik ba sa kita</em>; honest math + clarity beats hype and lowers vendor skepticism.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 pillar-card shadow-sm">
+                  <div class="card-header">Pillar 4 — People &amp; trust</div>
+                  <div class="card-body">
+                    <p class="small text-secondary mb-2"><strong class="text-dark">Objective:</strong> Humanize the brand; address staff training, fairness, and support fear.</p>
+                    <p class="fw-semibold small mb-1 text-dark">Example topics</p>
+                    <ul class="small mb-3 text-secondary">
+                      <li>Paano turuan ang cashier sa 15 minutos (checklist).</li>
+                      <li>Attendance na patas — menos away sa bayad.</li>
+                      <li>Behind the scenes: onboarding call clip (with permission).</li>
+                      <li>Meet the team / support response workflow.</li>
+                      <li>“Hindi ka nag-iisa” — community stories mula sa users.</li>
+                    </ul>
+                    <p class="small mb-0 text-secondary"><strong class="text-dark">Why it lands:</strong> Purchase decisions hinge on <strong class="text-dark">kapwa negosyante</strong> proof at takot sa failed adoption; showing people + process builds long-term trust.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="card pillar-card shadow-sm">
+                  <div class="card-header">Pillar 5 — Vertical playbooks</div>
+                  <div class="card-body">
+                    <p class="small text-secondary mb-2"><strong class="text-dark">Objective:</strong> Win search-intent and shares inside niche communities (sari-sari, mini-mart, milk tea, resto).</p>
+                    <p class="fw-semibold small mb-1 text-dark">Example topics</p>
+                    <ul class="small mb-3 text-secondary">
+                      <li>Sari-sari: fast-moving SKUs at reorder points na Pinoy-specific.</li>
+                      <li>Mini-mart: shelf map + slow mover report na maintindihan.</li>
+                      <li>Milk tea / café: shift tips, wastage tracking, bestseller mix.</li>
+                      <li>Carinderia / small resto: simple margin view without accountant speak.</li>
+                      <li>“Kapag plan mo ang branch 2…” — standardization checklist.</li>
+                      <li>Seasonal: holiday rush inventory at overtime payroll reminders.</li>
+                    </ul>
+                    <p class="small mb-0 text-secondary"><strong class="text-dark">Why it lands:</strong> Owners filter advice by <em>“swak ba sa negosyo ko?”</em> Vertical playbooks increase relevance and forwarding sa group chats — organic acquisition lever.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer text-center text-muted small py-4 px-3 rounded-3 mt-2">
+          <p class="mb-1"><i class="bi bi-bootstrap me-1"></i>AyosNegosyoPH Strategy Deliverable · Bootstrap 5 · Internal use</p>
+          <p class="mb-0 small">Plus Jakarta Sans &amp; Source Serif 4</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
